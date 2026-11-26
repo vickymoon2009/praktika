@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let student = {
+            name: "Victoria",
+            surname: "Potapova",
+            age: 17,
+            year: "second-year", 
+            faculty: "Computer Science",
+            display: function () {
+                document.write("<h3>" + this.name + " " + this.surname + "</h3>");
+                document.write("<p>Age: " + this.age + "</p>");
+                document.write("<p>Year: " + this.year + "</p>");
+                document.write("<p>Faculty: " + this.faculty + "</p>");
+            }
+        };
+
+        student.display();
+        document.write("<hr />");
+
+        let serializedstudent = JSON.stringify(student);
+        document.write(serializedstudent + "<hr />");
+
+        let student2 = JSON.parse(serializedstudent);
+        student2.display = student.display; 
+        student2.display();
+    </script>
+</body>
+</html>
